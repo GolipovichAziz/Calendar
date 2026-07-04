@@ -1,0 +1,333 @@
+.Calendar {
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.Calendar .week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.Calendar .week h4 {
+  margin: 0;
+  text-align: center;
+  background-color: transparent !important;
+}
+
+.Calendar .week .weekends {
+  color: red !important;
+}
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  text-align: center;
+  gap: 5px;
+  height: 78vh;
+}
+
+#calendar > div {
+  font-weight: 600;
+  border: 2px solid lightgray;
+  border-radius: 5px;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background-color: white;
+}
+
+#calendar > div:hover {
+  transform: scale(1.1);
+  box-shadow: 5px 5px 10px 3px darkgrey;
+}
+
+#calendar .another {
+  color: darkgray;
+  pointer-events: none;
+  border: 1px solid lightgray;
+  transform: scale(0.9);
+}
+
+#calendar .today {
+  background-color: #006600 !important;
+  color: white;
+}
+
+#calendar .passed {
+  background-color: #d0d0d0;
+  pointer-events: none;
+}
+
+#calendar .event {
+  background-color: gold !important;
+  border: 2px solid gold;
+}
+
+#calendar .passed.event {
+  background-color: rgba(255, 217, 0, 0.193);
+}
+
+#calendar .today.event {
+  background: linear-gradient(12deg, gold, green);
+  color: white;
+}
+
+#eventDays {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#eventDays .eventBox {
+  border: 1px solid lightgray;
+  padding: 5px;
+  background-color: white;
+  border-radius: 5px;
+}
+
+#eventDays .eventBox > :nth-child(1) {
+  overflow: hidden;
+}
+
+#eventDays .eventBox > :nth-child(1) h4 {
+  margin: 0;
+}
+
+#eventDays .eventBox > :nth-child(1) p {
+  margin: 0;
+  font-size: 15px;
+}
+
+#eventDays .eventBox > :nth-child(2) {
+  display: flex;
+  justify-content: end;
+  gap: 15px;
+  margin-top: 7px;
+}
+
+#eventDays .eventBox > :nth-child(2) i {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#eventDays .eventBox > :nth-child(2) i:hover {
+  transform: scale(1.3);
+}
+
+#eventDays .eventBox > :nth-child(2) .edit:hover {
+  color: green !important;
+}
+
+#eventDays .eventBox > :nth-child(2) .del:hover {
+  color: red !important;
+}
+
+.modal {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: -100%;
+  left: 0;
+  z-index: 3;
+}
+
+.modal div {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: 200px;
+  border: 1px solid lightgray;
+  padding: 20px;
+  gap: 10px;
+  box-shadow: 5px 5px 100px 20px darkgray;
+}
+
+.modal textarea {
+  height: 100%;
+  resize: none;
+}
+
+.error {
+  animation-name: error;
+  animation-duration: 1s;
+}
+
+@keyframes error {
+  70% {
+    background-color: rgba(255, 0, 0, 0.47);
+  }
+  100% {
+    background-color: white;
+  }
+}
+
+* {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  transition: 300ms;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  align-items: start;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  width: 370px;
+  height: 100%;
+  box-sizing: border-box;
+  border-right: 1px solid lightgray;
+  overflow-y: scroll;
+  background-color: white;
+  background: url(/assets/images/2.jpg);
+  background-size: cover;
+}
+
+aside .logo {
+  display: flex;
+  justify-content: space-between;
+}
+
+aside .logo div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+aside .logo div .fa-calendar-days {
+  font-size: 40px;
+  display: inline;
+}
+
+aside .logo div h3 {
+  font-size: 30px;
+}
+
+aside .logo i {
+  display: none;
+}
+
+.btn {
+  width: 100%;
+  padding: 5px 0;
+  border-radius: 5px;
+  border: 1px solid black;
+  cursor: pointer;
+}
+
+.headCelendarBox {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+header {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid lightgray;
+  padding: 0 25px;
+  box-sizing: border-box;
+  color: black !important;
+  background-size: contain;
+}
+
+header .mobailBox {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: end;
+}
+
+header .mobailBox i {
+  font-size: 30px;
+  cursor: pointer;
+}
+
+header .mobailBox #openAside {
+  display: none;
+  font-size: 30px;
+}
+
+header .calendarControls {
+  display: flex;
+  gap: 10px;
+}
+
+header .calendarControls button {
+  outline: 0;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid lightgray;
+  transition: 150ms;
+}
+
+header .calendarControls button:active {
+  transform: scale(0.9);
+}
+
+header .calendarControls button i {
+  font-size: 30px;
+}
+
+header input {
+  outline: 0;
+  border: 1px solid lightgray;
+  padding: 10px;
+  color: #a8a8a8;
+}
+
+header img {
+  height: 30px;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 1023px) {
+  .mobailBox {
+    justify-content: space-between;
+  }
+  .mobailBox i {
+    display: inline !important;
+  }
+  aside {
+    width: 100%;
+    position: absolute;
+    left: -1000px;
+    z-index: 2;
+  }
+  .logo i {
+    display: inline !important;
+  }
+}
+
+@media screen and (max-width: 425px) {
+  header .calendarControls {
+    gap: 1px;
+  }
+  header input {
+    width: 20px;
+  }
+  header aside {
+    width: 100px !important;
+  }
+}
+/*# sourceMappingURL=style.css.map */

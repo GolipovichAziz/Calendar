@@ -1,0 +1,108 @@
+.Calendar{
+    padding: 20px;
+    box-sizing: border-box;
+    .week{
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        h4{
+            margin: 0;
+            text-align: center;
+            background-color: transparent !important;
+        }
+        .weekends{
+            color: red !important;
+        }
+    }
+}
+
+#calendar{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    text-align: center;
+    gap: 5px;
+    height: 78vh;
+    > div{
+        font-weight: 600;
+        border: 2px solid lightgray;
+        border-radius: 5px;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        background-color: white;
+        &:hover{
+            transform: scale(1.1);
+            box-shadow: 5px 5px 10px 3px darkgrey;
+        }
+    }
+
+    .another{
+        color: darkgray;
+        pointer-events: none;
+        border: 1px solid lightgray;
+        transform: scale(0.9);
+    }
+    .today{
+        background-color: rgb(0, 102, 0) !important;
+        color: white;
+    }
+    .passed{
+        background-color: rgb(208, 208, 208);
+        pointer-events: none;
+    }
+    .event{
+        background-color: gold !important;
+        border: 2px solid gold;
+    }
+    .passed.event{
+        background-color: rgba(255, 217, 0, 0.193);
+    }
+    .today.event{
+        background: linear-gradient(12deg, gold, green);
+        color: white;
+    }
+}
+
+#eventDays{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    .eventBox{
+        border: 1px solid lightgray;
+        padding: 5px;
+        background-color: white;
+        border-radius: 5px;
+        > :nth-child(1){
+            overflow: hidden;
+            h4{
+                margin: 0;
+            }
+            p{
+                margin: 0;
+                font-size: 15px;
+            }
+        }
+        >:nth-child(2){
+            display: flex;
+            justify-content: end;
+            gap: 15px;
+            margin-top: 7px;
+            i{
+                font-size: 20px;
+                cursor: pointer;
+                &:hover{
+                    transform: scale(1.3);
+                }
+            }
+            .edit:hover{
+                color: green !important;
+            }
+            .del:hover{
+                color: red !important;
+            }
+        }
+
+    }
+}

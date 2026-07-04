@@ -1,0 +1,53 @@
+body    {
+    background-color: rgb(29, 29, 29) !important;
+    color: white !important;
+}
+
+
+button{
+    background-color: gray !important;
+}
+
+button > i{
+    background-color: transparent !important;
+}
+
+#calendar > div{
+    background-color: rgb(61, 61, 61) !important;
+}
+
+#calendar > div:hover{
+    box-shadow: 5px 5px 10px 3px rgb(37, 37, 37);
+}
+
+.another{
+    opacity: 50%;
+}
+
+.logo i{
+    color: black !important;
+}
+
+.passed{
+    opacity: 60%;
+}
+
+#eventDays div, p, h4, i{
+    background-color: rgb(61, 61, 61) !important;
+    color: white;
+}
+
+.btn{
+    color: white;
+}
+
+i{
+    background-color: transparent !important;
+}
+
+.modal{
+    background-color: rgba(0, 0, 0, 0.493) !important;
+}
+.modal > div{
+        box-shadow: 5px 5px 100px 20px rgb(39, 39, 39);
+}

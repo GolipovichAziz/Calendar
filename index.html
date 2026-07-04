@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="/assets/icon/calendar-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link id="darkMode" rel="stylesheet" href="">
+</head>
+<body>
+
+
+    <section class="container">
+
+        <aside id="aside">
+
+            <div class="logo">
+                <div>
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <h3>My Calendar</h3>
+                </div>
+                <i id="closeAside" class="fa-solid fa-xmark"></i>
+            </div>
+
+            <button id="addEventOpenModal" class="btn">add an event +</button>
+
+            <div id="eventDays">
+
+
+                <!-- <div class="eventBox">
+                    <div>
+                        <h4>May 5 2026</h4>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus, laborumm</p>
+                    </div>
+                    <div>
+                        <i class="fa-regular fa-pen-to-square edit"></i>
+                        <i class="fa-regular fa-trash-can del"></i>
+                    </div>
+                </div> -->
+
+
+            </div>
+
+        </aside>
+
+        <section class="headCelendarBox">
+
+            <header id="header">
+                <h1 id="titleMonth">May</h1>
+                
+                
+                <div class="calendarControls">
+                    <button id="leftScroll"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button id="rightScroll"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+
+                <div class="mobailBox">
+                    <i id="OpendarkMode" class="fa-solid fa-sun"></i>
+                    <i id="openAside" class="fa-solid fa-bars"></i>
+                </div>
+                
+            </header>
+
+
+            <section class="Calendar">
+
+                <div class="week">
+                    <h4>Mo</h4>
+                    <h4>Tu</h4>
+                    <h4>We</h4>
+                    <h4>Th</h4>
+                    <h4>Fr</h4>
+                    <h4 class="weekends">Sa</h4>
+                    <h4 class="weekends">Su</h4>
+                </div>
+
+
+                <div id="calendar">
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+    </section>
+    
+
+
+    <section id="modal" class="modal">
+        <div>
+            <input id="date" type="date">
+            <textarea name="" id="comment" placeholder="leave a comment"></textarea>
+            <button id="addEvent" class="btn">Add an event +</button>
+        </div>
+    </section>
+
+    <section id="editModal" class="modal">
+        <div>
+            <input id="editDate" type="date">
+            <textarea name="" id="editComment" placeholder="leave a comment"></textarea>
+            <button id="editAddEvent" class="btn">Add an event +</button>
+        </div>
+    </section>
+
+</body>
+    <script type="module" src="js/app.js"></script>
+</html>

@@ -1,0 +1,165 @@
+@import "calendar";
+@import "modal";
+
+*{
+    // border: 1px solid red;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    transition: 300ms;
+}
+
+body{
+    margin: 0;
+    overflow: hidden;
+}
+
+.container{
+    position: relative;
+    display: flex;
+    height: 100vh;
+    align-items: start;
+}
+
+aside{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    width: 370px;
+    height: 100%;
+    box-sizing: border-box;
+    border-right: 1px solid lightgray;
+    overflow-y: scroll;
+    background-color: white;
+    background: url(/assets/images/2.jpg);
+    background-size: cover;
+
+    .logo{
+        display: flex;
+        justify-content: space-between;
+        div{
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            .fa-calendar-days{
+                font-size: 40px;
+                display: inline;
+            }
+            h3{
+                font-size: 30px;
+            }
+        }
+        i{
+            display: none;
+        }
+
+    }
+}
+
+.btn{
+    width: 100%;
+    padding: 5px 0;
+    border-radius: 5px;
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+.headCelendarBox{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+header{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid lightgray;
+    padding: 0 25px;
+    box-sizing: border-box;
+    color: black !important;
+    background-size: contain;
+    .mobailBox{
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        justify-content: end;
+        i{
+            font-size: 30px;
+            cursor: pointer;
+        }
+        #openAside{
+            display: none;
+            font-size: 30px;
+        }
+    }
+    .calendarControls{
+        display: flex;
+        gap: 10px;
+        button{
+            outline: 0;
+            cursor: pointer;
+            border-radius: 10px;
+            border: 1px solid lightgray;
+            transition: 150ms;
+            &:active{
+                transform: scale(0.9);
+            }
+            i{
+                font-size: 30px;
+            }
+        }
+    }
+    input{
+        outline: 0;
+        border: 1px solid lightgray;
+        padding: 10px;
+        color: rgb(168, 168, 168);
+    }
+    img{
+        height: 30px;
+        cursor: pointer;
+    }
+}
+
+@media screen and(max-width: 1023px) {
+    .mobailBox{
+        justify-content: space-between;
+        i{
+            display: inline !important;
+        }
+    }
+
+    aside{
+        width: 100%;
+        position: absolute;
+        left: -1000px;
+        z-index: 2;
+    }
+
+        .logo{
+        i{
+            display: inline !important;
+        }
+
+    }
+
+}
+
+@media screen and(max-width: 425px) {
+
+
+    header{
+    .calendarControls{
+        gap: 1px;
+    }
+    input{
+        width: 20px;
+    }
+
+    aside{
+        width: 100px !important;
+    }
+}
+}
